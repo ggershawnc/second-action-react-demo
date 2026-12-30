@@ -46,5 +46,7 @@ jobs:
           path: dist
       - name: list file
         run: ls -al dist; ls -al
-      - name: Deploy
+      - name: Print output variable
+        run: echo "script-file=${{ needs.build.outputs.script-file }}"
+      - name: Deploy project  
         run: echo "Deploying..."
