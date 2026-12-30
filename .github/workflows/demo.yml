@@ -35,5 +35,11 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/download-artifact@v3
+        with:
+          name: dist-files
+          path: dist
+      - name: list file
+        run: ls -al dist; ls -al
       - name: Deploy
         run: echo "Deploying..."
